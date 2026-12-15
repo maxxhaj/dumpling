@@ -1,0 +1,8 @@
+{
+  "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "cache-control", "value": "no-cache" }, { "key": "service-worker-allowed", "value": "/" }] },
+    { "source": "/brain.sh", "headers": [{ "key": "content-type", "value": "text/plain; charset=utf-8" }, { "key": "cache-control", "value": "no-cache" }] },
+    { "source": "/bridge.py", "headers": [{ "key": "content-type", "value": "text/plain; charset=utf-8" }, { "key": "cache-control", "value": "no-cache" }] },
+    { "source": "/(.*)\\.(js|css|html|webmanifest)", "headers": [{ "key": "cache-control", "value": "public, max-age=0, must-revalidate" }] }
+  ]
+}

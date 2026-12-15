@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#d6dfe9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dumpling">
+<title>Dumpling</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="topbar">
+  <button class="circle" id="menuBtn" aria-label="Menu">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h16"/></svg>
+  </button>
+  <nav class="seg" id="seg" role="tablist">
+    <span class="seg-pill" id="segPill"></span>
+    <button data-tab="chat" role="tab">Chat</button>
+    <button data-tab="home" role="tab">Home</button>
+    <button data-tab="library" role="tab">Library</button>
+  </nav>
+  <button class="circle" id="searchBtn" aria-label="Search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+  </button>
+</header>
+
+<main id="view"></main>
+
+<footer class="composer-wrap" id="composerWrap">
+  <div class="about-chip" id="aboutChip" hidden></div>
+  <div class="attach-row" id="attachRow" hidden></div>
+  <form class="composer" id="composer" autocomplete="off">
+    <button type="button" class="plus" id="plusBtn" aria-label="Add photo or file">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <textarea id="input" rows="1" placeholder="What’s on your mind"></textarea>
+    <button type="button" class="mic" id="micBtn" aria-label="Voice note">
+      <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+    </button>
+    <button type="submit" class="send" id="sendBtn" aria-label="Send" hidden>
+      <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
+  </form>
+  <input type="file" id="filePick" accept="image/*" multiple hidden>
+  <input type="file" id="importPick" accept=".txt,.zip,.json,.md,.csv,text/plain,application/zip,application/json" multiple hidden>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden></aside>
+<div class="sheet" id="sheet" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>
