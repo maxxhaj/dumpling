@@ -1,22 +1,18 @@
 # Prompt for Claude Code on the VM
 
 Copy everything below the line into Claude Code running on the Oracle VM (start it in your home folder).
-Before that, put the repo zip on the VM, e.g. from your laptop: `scp Dumpling-repo.zip ubuntu@<vm-ip>:~/`
 
 ---
 
-You're setting up **Dumpling**, my personal "dump everything" PWA, end to end on this Linux VM. The full source is in `~/Dumpling-repo.zip` (a git repo with history). Do every step yourself. Only stop for things that truly need me: browser sign-ins (GitHub, Vercel, Google/agy). When you need me, say exactly what to do in one line. Keep going after I confirm.
+You're setting up **Dumpling**, my personal "dump everything" PWA, end to end on this Linux VM. The full source is my private GitHub repo **https://github.com/maxxhaj/dumpling**. Do every step yourself. Only stop for things that truly need me: browser sign-ins (GitHub, Vercel, Google/agy). When you need me, say exactly what to do in one line. Keep going after I confirm.
 
 **What it is:** a static PWA (`index.html`, `app.js`, `brain.js`, `db.js`, `importers.js`, `styles.css`, `sw.js`, `manifest.webmanifest`, icons) plus one Vercel function, `api/beacon.js`. The function uses `@vercel/blob` and stores only the VM's current tunnel URL. There is no build step. The AI "brain" runs here on the VM: `bridge.py` (Python stdlib, 127.0.0.1:8787) calls `agy -p` (Antigravity CLI, signed in with my Google AI Pro). A cloudflared quick tunnel exposes it, and `brain.sh` installs all of that. Read `README.md`, `brain.sh` and `bridge.py` first.
 
 ## Steps
 
-1. **Unpack.** Unzip to `~/dumpling` (it contains `.git`). Make sure `git`, `gh`, `node` ≥ 20 with `npx`, `python3`, `curl` and `unzip` are installed. Install missing ones with apt/dnf via sudo. For Node, use NodeSource 22.x or the distro package.
+1. **Get the code.** Make sure `git`, `gh`, `node` ≥ 20 with `npx`, `python3`, `curl` and `unzip` are installed. Install missing ones with apt/dnf via sudo. For Node, use NodeSource 22.x or the distro package. Then `gh auth status` (if not logged in: `gh auth login --web --git-protocol https`, show me the code + URL, wait) and `gh repo clone maxxhaj/dumpling ~/dumpling`.
 
-2. **GitHub repo (private).**
-   - Run `gh auth status`. If it isn't logged in, run `gh auth login --web --git-protocol https`, show me the device code and URL, and wait.
-   - In `~/dumpling`: `gh repo create dumpling --private --source=. --remote=origin --push`. If the name is taken, use `dumpling-app`.
-   - Print the repo URL.
+2. **Repo check.** `cd ~/dumpling && git log --oneline -3` — it should show the Dumpling commits. All later fixes get committed and pushed here.
 
 3. **Deploy to Vercel** (production, project name `dumpling-pip`).
    - Run `npx vercel@latest whoami`. If not logged in, run `npx vercel@latest login`, give me the link or code, and wait.
@@ -46,6 +42,6 @@ You're setting up **Dumpling**, my personal "dump everything" PWA, end to end on
 
 6. **Pair my phone.** Run `dumpling-pair` and show me its QR, link and pair code exactly as printed. Tell me: on Android, scan it in Chrome, then ⋮ → Install app. On iPhone, open `$APP` in Safari, tap Share → Add to Home Screen, open it, then ☰ → Brain and paste the pair code.
 
-7. **Wrap up.** Commit any fixes you made in `~/dumpling` (never commit `~/.dumpling/config.json`, tokens or `.vercel/`), push, and let it auto-deploy. Then give me a 5-line summary: app URL, repo URL, the brain's status and latency, anything still manual, and the commands I'll need later (`dumpling-pair`, `journalctl -u dumpling-brain -f`, `sudo systemctl restart dumpling-brain dumpling-tunnel`).
+7. **Wrap up.** Commit any fixes you made in `~/dumpling` (never commit `~/.dumpling/config.json`, tokens or `.vercel/`), push, and let it auto-deploy. Then give me a 5-line summary: app URL, the brain's status and latency, anything still manual, and the commands I'll need later (`dumpling-pair`, `journalctl -u dumpling-brain -f`, `sudo systemctl restart dumpling-brain dumpling-tunnel`).
 
 **Rules:** the repo stays private. Secrets stay in `~/.dumpling/config.json` (chmod 600) and Vercel env vars only. Don't expose port 8787 publicly; only the tunnel reaches it. Don't change the app's look. If something in the code is broken, fix it properly, explain the fix in one line, and commit it.
