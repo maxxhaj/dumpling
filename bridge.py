@@ -13,6 +13,11 @@ SLOTS = threading.Semaphore(int(CFG.get("parallel", 2)))
 ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(\x07|\x1b\\)|\x1b[()][A-Z0-9]|\r")
 STATE = {"tunnel": None, "calls": 0, "last_ms": None, "started": time.time()}
 
+# Per-call agy permissions, overriding whatever the user's global agy settings allow:
+# prompts come from the phone (and imported chats), so agy may only read the photos in WORK.
+LOCKDOWN = json.dumps({"allowNonWorkspaceAccess": False, "permissions": {
+    "allow": [f"read_file({WORK}/**)"], "deny": ["command(*)", "write_file(*)", "mcp(*)"]}})
+
 PREAMBLE = ("You are running as a pure text backend for the user's private note app. "
             "Do NOT run commands, do NOT create or edit files, do NOT browse. "
             "Just read the instructions and the input, then write the answer as your final message.\n")
@@ -72,7 +77,7 @@ def agy(prompt, images=(), model=None, effort=None, timeout=240):
         if names:
             prompt = (f"The user attached {len(names)} photo(s) in the current folder: {', '.join(names)}. "
                       "Open and look at them carefully (receipts, food, screenshots, text) before answering.\n\n" + prompt)
-        flags = ["--output-format", "json", "--sandbox"]
+        flags = ["--output-format", "json", "--sandbox", "--settings", LOCKDOWN]
         extra = (["--model", model] if model else []) + (["--effort", effort] if effort else [])
         t0 = time.time()
         for attempt, xs in enumerate((extra, []) if extra else ([],)):

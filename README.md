@@ -37,6 +37,6 @@ Files: `app.js` UI · `brain.js` agy bridge client + memory search + ops · `bri
 
 ## Things to know
 - **Back up** (☰ → Backup). Clearing site data or uninstalling the browser deletes everything. Backups leave out your API key.
-- The bridge only answers requests carrying your token (in the pair link's #fragment, never sent to Vercel). agy runs with `--sandbox` in an empty folder; tool approvals are soft-denied in headless mode.
+- The bridge only answers requests carrying your token (in the pair link's #fragment, never sent to Vercel). agy runs with `--sandbox` in an empty folder, with per-call `--settings` that deny shell, file writes and MCP and only allow reading the attached photos (whatever your global agy settings say).
 - Optional: ☰ → Brain → Advanced lets you use a Gemini API key instead of agy (adds semantic search + audio).
 - `dumpling-pair` on the VM re-prints the QR. Logs: `journalctl -u dumpling-brain -f`.
